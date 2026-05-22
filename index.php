@@ -24,3 +24,30 @@ foreach ( $tailles as $n ) {
      echo "n = $n : $nbComp comparaisons , $temps ms\n";
 
 }
+
+
+echo"Tri par sélection : \n";
+echo implode(", ", triSelection($t)) . "\n";
+
+echo "l'algorithme du tri par sélection a fait : "
+    . triSelectionCompte($t)
+    . " comparaisons pour trier un tableau de "
+    . count($t) . " éléments \n";
+    
+
+echo"\nAnalyse : \n";
+$tailles = [100 , 500 , 1000 , 2000 , 5000 , 10000];
+
+foreach ( $tailles as $n ) {
+     $tab = range ( $n , 1) ; // [n, n -1 , ... , 2 , 1] = cas defavorable
+        
+     $nbComp = triSelectionCompte ( $tab ) ;
+     $temps = triSelectionCompte ( $tab ) ;
+     echo "n = $n : $nbComp comparaisons , $temps ms\n";
+
+}
+
+echo"Tri par insertion : \n";
+echo implode(", ", triInsertion($t)) . "\n";
+
+?>
